@@ -29,8 +29,8 @@ PDF `lab4.pdf`, п. 4.3 (стр. 15):
 - `model/local`: Room entity, DAO, база; чтение снапшота и атомарное применение только изменившихся строк.
 - `mapper`: DTO → Entity, списки кодируются Jackson, SHA-256 ID основан на стране/alpha code/названии и не меняется от правок домена/сайта.
 - `repository`: фоновый сетевой запрос на single-thread executor; diff remote vs Room; единичное пакетное применение; при сетевой/HTTP ошибке старые строки не очищаются и публикуются как cache.
-- `viewmodel`: list/details ViewModel и LiveData; поиск делегируется SQL-запросу Room; экран деталей наблюдает Room по ID.
-- `ui`: XML activities, RecyclerView adapter, ConstraintLayout. Тёмная графитовая тема, оранжевый акцент, крупная типографика и округлённые карточки.
+- `viewmodel`: list/details ViewModel и LiveData; поиск по имени и домену делегируется SQL-запросу Room; экран деталей наблюдает Room по ID.
+- `ui`: XML activities, RecyclerView adapter, ConstraintLayout. После финального UI/UX обновления добавлены radial dark gradient с тонким amber glow, более плотная типографическая шкала и секционные labels, метрики страны/источника/числа записей/последней синхронизации/сортировки, status pills `SYNCING`, `REMOTE`, `CACHE`, `OFFLINE`, карточки с initial/domain/source badge, отдельные блоки идентификаторов и происхождения данных. Detail screen показывает sync timestamp; offline, empty-search и error состояния оформлены в общей теме.
 - Зависимости приложения: AppCompat 1.7.1, Material 1.13.0, ConstraintLayout 2.2.1, RecyclerView 1.4.0, Lifecycle LiveData/ViewModel 2.9.4, Room 2.7.2, Retrofit 2.11.0, Jackson Databind 2.18.3. Тесты: JUnit 4.13.2, AndroidX Core Testing 2.2.0, MockWebServer 4.12.0, AndroidX Test/Espresso.
 - Разрешён cleartext только для `universities.hipolabs.com`; глобальный cleartext запрещён. HTTPS preflight с хоста не установил соединение, а HTTP endpoint методички ответил 200.
 
@@ -38,15 +38,15 @@ PDF `lab4.pdf`, п. 4.3 (стр. 15):
 
 - `assembleDebug`: BUILD SUCCESSFUL.
 - `testDebugUnitTest --rerun-tasks`: 6 тестов успешно. Проверяются Jackson snake-case JSON, mapper, добавление, изменение, отсутствие изменений и пропуск Room writes, дедупликация ответа, сохранность кеша при HTTP 503, локальный поиск.
-- `connectedDebugAndroidTest --rerun-tasks`: 2 теста успешно на Medium_Phone_API_37.0 (API 37), включая SQL-поиск Room.
+- `connectedDebugAndroidTest --rerun-tasks`: 3 теста успешно на Medium_Phone_API_37.0 (API 37), включая SQL-поиск Room по названию и домену.
 - Ручной offline smoke test: после успешного сетевого наполнения кеша включён airplane mode; приложение принудительно закрыто через `am force-stop` и запущено заново. Logcat фиксирует `UnknownHostException` и `Using Room cache with 192 universities`; список отображает 192 записи из Room. Нажатие на запись открыло экран деталей с бейджем `Loaded from cache`. Ни список, ни детали не зависят от доступности API.
 - Реальная синхронизация: в Logcat есть `Remote data unchanged; skipped Room writes (192 universities)` при идентичном следующем ответе; повторные строки не создают дубликаты. Контролируемые добавление/изменение/удаление проверены отдельно с MockWebServer и не выдаются за ответы реального API.
-- Поиск, переход в детали, поворот и offline список ранее проверены на том же AVD; скриншоты сделаны настоящим `adb screencap`.
+- Поиск по имени и домену, переход в детали, поворот и offline после force-stop/relaunch проверены на том же AVD; обновлённые скриншоты сделаны настоящим `adb screencap`.
 - Gradle сообщает, что часть используемых возможностей устареет к Gradle 10; текущая связка и сборка успешны.
 
 ## Evidence
 
-`evidence/lab4/` содержит реальные AVD PNG, сетевой и Room Logcat, вывод сборки и unit/instrumentation тестов, а также перечень исходников. Неуспешные промежуточные прогоны после исправления test harness не считаются финальным результатом; итоговые логи перезаписываются успешными финальными запусками.
+`evidence/lab4/` содержит обновлённые AVD PNG: remote/cache list, domain search, empty state, remote/cache details, landscape и offline/error; сетевой и Room Logcat, итоговые Gradle/test логи и перечень исходников. Скриншоты сделаны настоящим `adb screencap`, MockWebServer-данные остаются только тестовыми фикстурами.
 
 ## Ограничения
 

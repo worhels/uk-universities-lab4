@@ -5,8 +5,12 @@
     <color name="line">#30353D</color>
     <color name="text_primary">#F3F4F6</color>
     <color name="text_secondary">#9299A4</color>
+    <color name="text_tertiary">#6F7783</color>
     <color name="accent">#FF9252</color>
     <color name="accent_soft">#39251C</color>
+    <color name="accent_soft_text">#D99A72</color>
+    <color name="accent_glow">#24180F</color>
     <color name="success">#88D1AA</color>
     <color name="danger">#FF8B84</color>
+    <color name="danger_soft">#241919</color>
 </resources>

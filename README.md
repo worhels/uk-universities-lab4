@@ -23,10 +23,10 @@ The project includes Gradle Wrapper 9.3.1 and Android Gradle Plugin 9.1.1. On Wi
 - `repository`: background refresh, content comparison, transactional Room diff, and cache fallback.
 - `mapper`: DTO/entity conversion and stable IDs.
 - `viewmodel`: lifecycle-aware list/search and details state.
-- `ui`: directory and detail activities plus RecyclerView adapter.
+- `ui`: directory and detail activities plus RecyclerView adapter, premium data-directory styling and offline/empty/error states.
 
 The app uses the HTTP endpoint required by the lab. Cleartext is permitted only for `universities.hipolabs.com`. HTTPS was checked from the host and did not accept a connection; HTTP returned UK universities. Repository compares stable IDs and fields, writes only additions/changes, removes records missing from the response, and skips Room writes for identical responses.
 
 ## Verification status
 
-Build, unit tests, and connected instrumentation pass on the API 37 AVD. Unit tests cover Jackson, sync diffs, duplicates, cache retention after HTTP errors, and search. Remote loading, Room cache/offline fallback after force-stop/relaunch, search, details, and rotation were manually checked. Real screenshots and Logcat are in `evidence/lab4/`.
+Build, unit tests, and connected instrumentation pass on the API 37 AVD. Unit tests cover Jackson, sync diffs, duplicates, cache retention after HTTP errors, and search. Connected tests cover Room search by name/domain. Remote loading, Room cache/offline fallback after force-stop/relaunch, search by name/domain, empty results, details, and rotation were manually checked. Real screenshots and Logcat are in `evidence/lab4/`.

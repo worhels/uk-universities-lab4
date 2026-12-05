@@ -50,15 +50,15 @@
 > Task :app:mergeDebugAndroidTestJniLibFolders
 > Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
 > Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:processDebugManifestForPackage
 > Task :app:validateSigningDebugAndroidTest
 > Task :app:writeDebugAndroidTestSigningConfigVersions
-> Task :app:processDebugManifestForPackage
 > Task :app:mergeExtDexDebugAndroidTest
 > Task :app:processDebugAndroidTestResources
 > Task :app:mergeDebugJavaResource
 > Task :app:processDebugResources
-> Task :app:bundleDebugClassesToCompileJar
 > Task :app:mergeExtDexDebug
+> Task :app:bundleDebugClassesToCompileJar
 > Task :app:dexBuilderDebug
 > Task :app:compileDebugAndroidTestKotlin NO-SOURCE
 > Task :app:compileDebugAndroidTestJavaWithJavac
@@ -71,8 +71,8 @@
 > Task :app:createDebugAndroidTestApkListingFileRedirect
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
-Starting 2 tests on Medium_Phone_API_37.0(AVD) - 17
-Finished 2 tests on Medium_Phone_API_37.0(AVD) - 17
+Starting 3 tests on Medium_Phone_API_37.0(AVD) - 17
+Finished 3 tests on Medium_Phone_API_37.0(AVD) - 17
 > Task :app:connectedDebugAndroidTest
 
 [Incubating] Problems report is available at: file:///C:/Users/zenac/Documents/Codex/2026-12-05/4-14-1-1-android-studio/build/reports/problems/problems-report.html

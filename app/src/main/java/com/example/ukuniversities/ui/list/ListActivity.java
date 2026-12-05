@@ -4,10 +4,13 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.text.format.DateFormat;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+
+import java.util.Date;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
@@ -29,6 +32,8 @@ public final class ListActivity extends AppCompatActivity {
     private TextView sourceIndicator;
     private TextView sourceValue;
     private TextView countValue;
+    private TextView lastSyncValue;
+    private TextView resultsLabel;
     private TextView emptyState;
     private TextView errorMessage;
     private ProgressBar loading;
@@ -50,9 +55,14 @@ public final class ListActivity extends AppCompatActivity {
         sourceIndicator = findViewById(R.id.sourceIndicator);
         sourceValue = findViewById(R.id.sourceValue);
         countValue = findViewById(R.id.countValue);
+        lastSyncValue = findViewById(R.id.lastSyncValue);
+        resultsLabel = findViewById(R.id.resultsLabel);
         emptyState = findViewById(R.id.emptyState);
         errorMessage = findViewById(R.id.errorMessage);
         loading = findViewById(R.id.loading);
+        android.content.SharedPreferences syncPreferences = getSharedPreferences("lab4_sync", MODE_PRIVATE);
+        long lastSyncEpoch = syncPreferences.getLong("last_sync_epoch", 0L);
+        renderLastSync(lastSyncEpoch);
 
         EditText search = findViewById(R.id.searchInput);
         viewModel.getQuery().observe(this, value -> {
@@ -69,20 +79,43 @@ public final class ListActivity extends AppCompatActivity {
 
         viewModel.getUniversities().observe(this, universities -> {
             adapter.submitList(universities);
-            countValue.setText(String.valueOf(universities == null ? 0 : universities.size()));
-            emptyState.setVisibility(universities == null || universities.isEmpty() ? View.VISIBLE : View.GONE);
+            int count = universities == null ? 0 : universities.size();
+            countValue.setText(String.valueOf(count));
+            resultsLabel.setText("RESULTS  ·  " + count);
+            boolean empty = universities == null || universities.isEmpty();
+            emptyState.setVisibility(empty ? View.VISIBLE : View.GONE);
+            if (empty) {
+                emptyState.setText(search.getText().length() > 0
+                        ? "NO MATCHING RECORDS\nSearch names or domains, or clear the filter."
+                        : "DIRECTORY IS EMPTY\nRefresh to load the UK catalogue.");
+            }
         });
         viewModel.getSyncState().observe(this, state -> {
             loading.setVisibility(state.loading ? View.VISIBLE : View.GONE);
             boolean remote = UniversityRepository.SOURCE_REMOTE.equals(state.source);
-            sourceIndicator.setText(remote ? "●  REMOTE" : "●  CACHE");
-            sourceIndicator.setTextColor(getColor(remote ? R.color.accent : R.color.success));
-            sourceValue.setText(remote ? "Remote API" : "Room cache");
+            boolean offline = state.error != null;
+            String status = state.loading ? "SYNCING" : remote ? "REMOTE" : offline ? "OFFLINE" : "CACHE";
+            int statusBackground = state.loading ? R.drawable.bg_status_syncing
+                    : remote ? R.drawable.bg_status_remote
+                    : offline ? R.drawable.bg_status_offline : R.drawable.bg_status_cache;
+            int statusColor = state.loading || remote ? R.color.accent
+                    : offline ? R.color.danger : R.color.success;
+            sourceIndicator.setText("●  " + status);
+            sourceIndicator.setBackgroundResource(statusBackground);
+            sourceIndicator.setTextColor(getColor(statusColor));
+            sourceValue.setText(state.loading ? "Checking remote…"
+                    : remote ? "Remote API" : offline ? "Room cache" : "Local Room");
+            adapter.setSourceStatus(status);
             errorMessage.setVisibility(state.error == null ? View.GONE : View.VISIBLE);
             if (state.error != null) {
                 errorMessage.setText(state.count > 0
-                        ? "Offline · showing saved data. Refresh failed: " + state.error
-                        : "Could not load universities: " + state.error);
+                        ? "OFFLINE  /  ROOM CACHE ACTIVE\nCould not refresh the directory. Saved records remain available."
+                        : "REMOTE UNAVAILABLE\nNo cached records yet. Check the connection and retry.");
+            }
+            if (remote && !state.loading) {
+                long syncTime = System.currentTimeMillis();
+                syncPreferences.edit().putLong("last_sync_epoch", syncTime).apply();
+                renderLastSync(syncTime);
             }
         });
 
@@ -96,6 +129,15 @@ public final class ListActivity extends AppCompatActivity {
         intent.putExtra(DetailsActivity.EXTRA_SOURCE,
                 state != null && UniversityRepository.SOURCE_REMOTE.equals(state.source)
                         ? UniversityRepository.SOURCE_REMOTE : UniversityRepository.SOURCE_CACHE);
+        intent.putExtra(DetailsActivity.EXTRA_SYNC_TIME,
+                getSharedPreferences("lab4_sync", MODE_PRIVATE).getLong("last_sync_epoch", 0L));
         startActivity(intent);
+    }
+
+    private void renderLastSync(long epochMillis) {
+        String value = epochMillis > 0
+                ? DateFormat.getTimeFormat(this).format(new Date(epochMillis))
+                : "—";
+        lastSyncValue.setText("LAST SYNC  ·  " + value);
     }
 }

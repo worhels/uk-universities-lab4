@@ -18,7 +18,6 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -54,6 +53,22 @@ public final class UniversityDaoTest {
 
         assertEquals(1, result.size());
         assertEquals("University of Oxford", result.get(0).name);
+        assertEquals(2, dao.getAllSnapshot().size());
+    }
+
+    @Test
+    public void searchMatchesDomainFromRoom() throws InterruptedException {
+        UniversityDao dao = database.universityDao();
+        dao.upsertAll(Arrays.asList(
+                new UniversityEntity("oxford", "University of Oxford", "United Kingdom", "GB",
+                        null, "[\"oxford.ac.uk\"]", "[]"),
+                new UniversityEntity("bath", "University of Bath", "United Kingdom", "GB",
+                        null, "[\"bath.ac.uk\"]", "[]")));
+
+        List<UniversityEntity> result = observeOnce(dao.search("BATH.AC.UK"));
+
+        assertEquals(1, result.size());
+        assertEquals("University of Bath", result.get(0).name);
         assertEquals(2, dao.getAllSnapshot().size());
     }
 

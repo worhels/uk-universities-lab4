@@ -19,7 +19,17 @@ app\src\main\java\com\example\ukuniversities\viewmodel\UniversityListViewModel.j
 app\src\main\java\com\example\ukuniversities\viewmodel\UniversityListViewModelFactory.java
 app\src\main\res\drawable\bg_card.xml
 app\src\main\res\drawable\bg_chip.xml
+app\src\main\res\drawable\bg_empty.xml
+app\src\main\res\drawable\bg_eyebrow.xml
+app\src\main\res\drawable\bg_initial.xml
+app\src\main\res\drawable\bg_provenance.xml
+app\src\main\res\drawable\bg_screen.xml
 app\src\main\res\drawable\bg_search.xml
+app\src\main\res\drawable\bg_status_cache.xml
+app\src\main\res\drawable\bg_status_offline.xml
+app\src\main\res\drawable\bg_status_remote.xml
+app\src\main\res\drawable\bg_status_syncing.xml
+app\src\main\res\drawable\ic_location_dot.xml
 app\src\main\res\layout\activity_details.xml
 app\src\main\res\layout\activity_list.xml
 app\src\main\res\layout\item_university.xml

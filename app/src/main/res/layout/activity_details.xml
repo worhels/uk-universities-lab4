@@ -3,15 +3,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/ink">
+    android:background="@drawable/bg_screen">
 
     <LinearLayout
         android:id="@+id/detailTopBar"
         android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_height="54dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="16dp"
+        android:paddingStart="15dp"
         android:paddingEnd="20dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -19,20 +19,34 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/backButton"
             style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
             android:contentDescription="Back"
             android:text="←"
             android:textColor="@color/text_primary"
-            android:textSize="24sp" />
+            android:textSize="23sp"
+            app:cornerRadius="14dp" />
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:letterSpacing="0.12"
+            android:layout_weight="1"
+            android:letterSpacing="0.15"
             android:text="INSTITUTION PROFILE"
             android:textColor="@color/text_secondary"
             android:textSize="10sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/detailSourceBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:background="@drawable/bg_status_remote"
+            android:gravity="center"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="REMOTE"
+            android:textColor="@color/accent"
+            android:textSize="9sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -53,78 +67,135 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="UNIVERSITY  /  UNITED KINGDOM" android:textColor="@color/accent" android:textSize="10sp" android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/bg_eyebrow"
+                android:paddingStart="10dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="6dp"
+                android:text="UNIVERSITY  /  UNITED KINGDOM"
+                android:textColor="@color/accent"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
             <TextView
                 android:id="@+id/detailName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:fontFamily="sans-serif-medium"
+                android:letterSpacing="-0.025"
                 android:textColor="@color/text_primary"
-                android:textSize="34sp"
+                android:textSize="32sp"
                 android:textStyle="bold" />
+
             <TextView
                 android:id="@+id/detailLocation"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
+                android:drawableStart="@drawable/ic_location_dot"
+                android:drawablePadding="7dp"
+                android:gravity="center_vertical"
                 android:textColor="@color/text_secondary"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="20dp"
                 android:background="@drawable/bg_card"
                 android:orientation="vertical"
-                android:padding="18dp">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="IDENTIFIERS" android:textColor="@color/text_secondary" android:textSize="10sp" android:textStyle="bold" />
-                <TextView android:id="@+id/detailCode" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:textColor="@color/text_primary" android:textSize="17sp" android:textStyle="bold" />
-                <TextView android:id="@+id/detailProvince" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                android:padding="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:letterSpacing="0.1" android:text="IDENTIFIERS" android:textColor="@color/text_secondary" android:textSize="9sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:letterSpacing="0.08" android:text="ALPHA TWO CODE" android:textColor="@color/text_tertiary" android:textSize="8sp" android:textStyle="bold" />
+                <TextView android:id="@+id/detailCode" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="12dp" android:layout_marginBottom="11dp" android:background="@color/line" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:letterSpacing="0.08" android:text="STATE / PROVINCE" android:textColor="@color/text_tertiary" android:textSize="8sp" android:textStyle="bold" />
+                <TextView android:id="@+id/detailProvince" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="@color/text_primary" android:textSize="13sp" />
             </LinearLayout>
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="DOMAINS" android:textColor="@color/text_secondary" android:textSize="10sp" android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:letterSpacing="0.1" android:text="DOMAINS" android:textColor="@color/text_secondary" android:textSize="9sp" android:textStyle="bold" />
+                <TextView android:id="@+id/domainCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 ENTRIES" android:textColor="@color/text_tertiary" android:textSize="8sp" android:textStyle="bold" />
+            </LinearLayout>
             <TextView
                 android:id="@+id/detailDomains"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:background="@drawable/bg_card"
-                android:lineSpacingExtra="8dp"
-                android:padding="16dp"
+                android:lineSpacingExtra="6dp"
+                android:padding="14dp"
                 android:textColor="@color/text_primary"
-                android:textSize="14sp" />
+                android:textSize="13sp" />
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="WEB PAGES" android:textColor="@color/text_secondary" android:textSize="10sp" android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:letterSpacing="0.1" android:text="WEB PAGES" android:textColor="@color/text_secondary" android:textSize="9sp" android:textStyle="bold" />
+                <TextView android:id="@+id/webPageCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 LINKS" android:textColor="@color/text_tertiary" android:textSize="8sp" android:textStyle="bold" />
+            </LinearLayout>
             <LinearLayout
                 android:id="@+id/detailWebPages"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:background="@drawable/bg_card"
                 android:orientation="vertical"
-                android:padding="16dp" />
+                android:padding="14dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/openWebsite"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="20dp"
-                android:text="Open website  ↗"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:letterSpacing="0.025"
+                android:text="OPEN WEBSITE  ↗"
                 android:textAllCaps="false"
                 android:textColor="@color/ink"
                 android:textSize="14sp"
+                android:textStyle="bold"
                 app:backgroundTint="@color/accent"
-                app:cornerRadius="16dp" />
+                app:cornerRadius="17dp" />
 
-            <TextView
-                android:id="@+id/detailSource"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
                 android:layout_marginTop="18dp"
-                android:textColor="@color/text_secondary"
-                android:textSize="11sp" />
+                android:background="@drawable/bg_provenance"
+                android:orientation="vertical"
+                android:padding="15dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:letterSpacing="0.1" android:text="DATA PROVENANCE" android:textColor="@color/text_secondary" android:textSize="9sp" android:textStyle="bold" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="11dp" android:orientation="horizontal">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SOURCE" android:textColor="@color/text_tertiary" android:textSize="8sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/detailSourceValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Remote API" android:textColor="@color/text_primary" android:textSize="11sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SYNC STATE" android:textColor="@color/text_tertiary" android:textSize="8sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/detailSource" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Updated from remote" android:textColor="@color/accent" android:textSize="11sp" android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="12dp" android:layout_marginBottom="10dp" android:background="@color/line" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="LAST SYNCHRONIZED" android:textColor="@color/text_tertiary" android:textSize="8sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/detailLastSync" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Not synchronized yet" android:textColor="@color/text_secondary" android:textSize="9sp" />
+                </LinearLayout>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="A local Room snapshot remains available when the service cannot be reached." android:textColor="@color/text_tertiary" android:textSize="9sp" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

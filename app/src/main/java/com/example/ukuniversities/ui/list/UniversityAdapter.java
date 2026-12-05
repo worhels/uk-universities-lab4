@@ -19,6 +19,7 @@ public final class UniversityAdapter extends ListAdapter<UniversityEntity, Unive
     }
 
     private final OnUniversityClickListener listener;
+    private String sourceStatus = "REMOTE";
 
     public UniversityAdapter(OnUniversityClickListener listener) {
         super(new DiffUtil.ItemCallback<UniversityEntity>() {
@@ -37,6 +38,13 @@ public final class UniversityAdapter extends ListAdapter<UniversityEntity, Unive
         this.listener = listener;
     }
 
+    public void setSourceStatus(String status) {
+        String next = status == null ? "CACHE" : status;
+        if (next.equals(sourceStatus)) return;
+        sourceStatus = next;
+        notifyItemRangeChanged(0, getItemCount());
+    }
+
     @NonNull
     @Override
     public UniversityViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -50,7 +58,14 @@ public final class UniversityAdapter extends ListAdapter<UniversityEntity, Unive
         holder.name.setText(university.name);
         String domain = com.example.ukuniversities.mapper.UniversityMapper.readList(university.domainsJson)
                 .stream().findFirst().orElse("Website unavailable");
-        holder.meta.setText(university.country + "  ·  " + university.alphaTwoCode + "  ·  " + domain);
+        holder.meta.setText(university.country.toUpperCase(java.util.Locale.ROOT)
+                + "  /  " + university.alphaTwoCode);
+        holder.domain.setText(domain);
+        boolean cached = "CACHE".equals(sourceStatus) || "OFFLINE".equals(sourceStatus);
+        holder.source.setText("●  " + ("SYNCING".equals(sourceStatus) ? "SYNCING" : cached ? "CACHED" : "REMOTE"));
+        holder.source.setTextColor(holder.itemView.getContext().getColor(cached
+                ? R.color.success : R.color.accent));
+        holder.source.setBackgroundResource(cached ? R.drawable.bg_status_cache : R.drawable.bg_status_remote);
         String initials = university.name.trim().isEmpty() ? "U" : university.name.trim().substring(0, 1).toUpperCase();
         holder.initials.setText(initials);
         holder.itemView.setOnClickListener(view -> listener.onUniversityClick(university));
@@ -59,12 +74,16 @@ public final class UniversityAdapter extends ListAdapter<UniversityEntity, Unive
     static final class UniversityViewHolder extends RecyclerView.ViewHolder {
         final TextView name;
         final TextView meta;
+        final TextView domain;
+        final TextView source;
         final TextView initials;
 
         UniversityViewHolder(@NonNull View itemView) {
             super(itemView);
             name = itemView.findViewById(R.id.universityName);
             meta = itemView.findViewById(R.id.universityMeta);
+            domain = itemView.findViewById(R.id.universityDomain);
+            source = itemView.findViewById(R.id.cardSource);
             initials = itemView.findViewById(R.id.initials);
         }
     }

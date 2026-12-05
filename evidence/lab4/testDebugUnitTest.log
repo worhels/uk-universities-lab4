@@ -4,13 +4,13 @@
 > Task :app:packageDebugResources
 > Task :app:processDebugNavigationResources
 > Task :app:parseDebugLocalResources
-> Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugRFile
+> Task :app:mapDebugSourceSetPaths
 > Task :app:javaPreCompileDebug
-> Task :app:compileDebugNavigationResources
 > Task :app:checkDebugAarMetadata
 > Task :app:compileDebugKotlin NO-SOURCE
 > Task :app:compileDebugJavaWithJavac
+> Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :app:processDebugMainManifest

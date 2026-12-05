@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.format.DateFormat;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -21,11 +22,14 @@ import com.example.ukuniversities.viewmodel.UniversityDetailsViewModelFactory;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.List;
+import java.util.Date;
 
 public final class DetailsActivity extends AppCompatActivity {
     public static final String EXTRA_ID = "university_id";
     public static final String EXTRA_SOURCE = "data_source";
+    public static final String EXTRA_SYNC_TIME = "last_sync_time";
     private String source;
+    private long lastSyncTime;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +44,7 @@ public final class DetailsActivity extends AppCompatActivity {
         }
         source = getIntent().getStringExtra(EXTRA_SOURCE);
         if (!UniversityRepository.SOURCE_REMOTE.equals(source)) source = UniversityRepository.SOURCE_CACHE;
+        lastSyncTime = getIntent().getLongExtra(EXTRA_SYNC_TIME, 0L);
         UniversityRepository repository = ((UniversityApplication) getApplication()).getRepository();
         UniversityDetailsViewModel model = new ViewModelProvider(this,
                 new UniversityDetailsViewModelFactory(repository, id)).get(UniversityDetailsViewModel.class);
@@ -50,28 +55,41 @@ public final class DetailsActivity extends AppCompatActivity {
         if (university == null) return;
         ((TextView) findViewById(R.id.detailName)).setText(university.name);
         ((TextView) findViewById(R.id.detailLocation)).setText(university.country);
-        ((TextView) findViewById(R.id.detailCode)).setText("ALPHA TWO CODE   ·   " + emptyDash(university.alphaTwoCode));
-        ((TextView) findViewById(R.id.detailProvince)).setText("State / province   ·   " + emptyDash(university.stateProvince));
+        ((TextView) findViewById(R.id.detailCode)).setText(emptyDash(university.alphaTwoCode));
+        ((TextView) findViewById(R.id.detailProvince)).setText(emptyDash(university.stateProvince));
 
         List<String> domains = UniversityMapper.readList(university.domainsJson);
+        ((TextView) findViewById(R.id.domainCount)).setText(domains.size()
+                + (domains.size() == 1 ? " ENTRY" : " ENTRIES"));
         ((TextView) findViewById(R.id.detailDomains)).setText(domains.isEmpty() ? "No domains listed" : String.join("\n", domains));
 
         List<String> pages = UniversityMapper.readList(university.webPagesJson);
+        ((TextView) findViewById(R.id.webPageCount)).setText(pages.size()
+                + (pages.size() == 1 ? " LINK" : " LINKS"));
         LinearLayout webPages = findViewById(R.id.detailWebPages);
         webPages.removeAllViews();
         for (String page : pages) {
             TextView link = new TextView(this);
             link.setText(page);
             link.setTextColor(getColor(R.color.accent));
-            link.setTextSize(14);
-            link.setPadding(0, 6, 0, 6);
+            link.setTextSize(12);
+            link.setPadding(0, 8, 0, 8);
             webPages.addView(link);
         }
         MaterialButton open = findViewById(R.id.openWebsite);
         open.setEnabled(!pages.isEmpty());
         open.setOnClickListener(v -> openWebsite(pages.isEmpty() ? null : pages.get(0)));
+        boolean remote = UniversityRepository.SOURCE_REMOTE.equals(source);
+        TextView sourceBadge = findViewById(R.id.detailSourceBadge);
+        sourceBadge.setText(remote ? "●  REMOTE" : "●  CACHE");
+        sourceBadge.setBackgroundResource(remote ? R.drawable.bg_status_remote : R.drawable.bg_status_cache);
+        sourceBadge.setTextColor(getColor(remote ? R.color.accent : R.color.success));
+        ((TextView) findViewById(R.id.detailSourceValue)).setText(remote ? "Remote API" : "Room database");
         ((TextView) findViewById(R.id.detailSource)).setText(
-                UniversityRepository.SOURCE_REMOTE.equals(source) ? "●  Updated from remote" : "●  Loaded from cache");
+                remote ? "Updated from remote" : "Loaded from cache");
+        ((TextView) findViewById(R.id.detailSource)).setTextColor(
+                getColor(remote ? R.color.accent : R.color.success));
+        ((TextView) findViewById(R.id.detailLastSync)).setText(formatSyncTime(lastSyncTime));
     }
 
     private void openWebsite(String address) {
@@ -91,5 +109,12 @@ public final class DetailsActivity extends AppCompatActivity {
 
     private String emptyDash(String value) {
         return value == null || value.trim().isEmpty() ? "—" : value;
+    }
+
+    private String formatSyncTime(long timestamp) {
+        if (timestamp <= 0L) return "Not synchronized yet";
+        Date date = new Date(timestamp);
+        return DateFormat.getDateFormat(this).format(date) + "  ·  "
+                + DateFormat.getTimeFormat(this).format(date);
     }
 }

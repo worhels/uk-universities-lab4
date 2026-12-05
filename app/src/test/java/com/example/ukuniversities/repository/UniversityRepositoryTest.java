@@ -212,7 +212,10 @@ public final class UniversityRepositoryTest {
             return Transformations.map(all, values -> {
                 List<UniversityEntity> matches = new ArrayList<>();
                 for (UniversityEntity value : values) {
-                    if (value.name.toLowerCase(Locale.ROOT).contains(normalized)) matches.add(value);
+                    if (value.name.toLowerCase(Locale.ROOT).contains(normalized)
+                            || value.domainsJson.toLowerCase(Locale.ROOT).contains(normalized)) {
+                        matches.add(value);
+                    }
                 }
                 return matches;
             });

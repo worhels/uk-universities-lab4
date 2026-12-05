@@ -14,7 +14,7 @@ public interface UniversityDao {
     @Query("SELECT * FROM universities ORDER BY name COLLATE NOCASE")
     LiveData<List<UniversityEntity>> observeAll();
 
-    @Query("SELECT * FROM universities WHERE name LIKE '%' || :query || '%' COLLATE NOCASE ORDER BY name COLLATE NOCASE")
+    @Query("SELECT * FROM universities WHERE name LIKE '%' || :query || '%' COLLATE NOCASE OR domainsJson LIKE '%' || :query || '%' COLLATE NOCASE ORDER BY name COLLATE NOCASE")
     LiveData<List<UniversityEntity>> search(String query);
 
     @Query("SELECT * FROM universities WHERE id = :id LIMIT 1")

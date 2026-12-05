@@ -1,9 +1,9 @@
 testDebugUnitTest: tests=6, failures=0, errors=0, skipped=0
-  UniversityMapperTest: 3 (Jackson deserialization and DTO/entity mapping)
-  UniversityRepositoryTest: 3 (remote/cache diff add-update-no-change-deduplicate, HTTP 503 cache retention, Room-backed search)
-connectedDebugAndroidTest: tests=2, failures=0, errors=0, skipped=0; device=Medium_Phone_API_37.0 (API 37)
-  UniversityDaoTest: 1 (Room case-insensitive SQL search)
-  ListScreenTest: 1 (directory header and search field)
-Manual AVD: remote refresh; identical response skipped Room writes; airplane mode + force-stop + relaunch served 192 cached records; details opened from Room; search and rotation screenshots captured.
-MockWebServer responses are controlled test fixtures, not live API responses.
-Screenshots in this folder were captured with adb screencap from the AVD.
+  UniversityMapperTest: 3 (Jackson deserialization and mapper)
+  UniversityRepositoryTest: 3 (add/update/no-change, deduplication, HTTP 503 cache retention, local query)
+connectedDebugAndroidTest: tests=3, failures=0, errors=0, skipped=0; Medium_Phone_API_37.0 (API 37)
+  UniversityDaoTest: 2 (Room search by name and case-insensitive domain)
+  ListScreenTest: 1 (list header and search field)
+Manual AVD: remote load, domain search, empty state, details, landscape, then airplane mode + force-stop + relaunch; 192 Room records remained available in list/details.
+Logcat: identical remote response skipped Room writes; offline restart logged UnknownHostException and Room fallback.
+MockWebServer replies are controlled test fixtures, not live API responses. PNGs are actual adb screencap captures.
