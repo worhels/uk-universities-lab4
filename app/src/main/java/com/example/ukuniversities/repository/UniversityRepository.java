@@ -13,7 +13,11 @@ import com.example.ukuniversities.model.remote.UniversityDto;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -59,16 +63,25 @@ public final class UniversityRepository {
                 if (!response.isSuccessful() || response.body() == null) {
                     throw new IOException("Server returned HTTP " + response.code());
                 }
-                List<UniversityEntity> items = new ArrayList<>();
+                Map<String, UniversityEntity> receivedById = new LinkedHashMap<>();
                 for (UniversityDto dto : response.body()) {
                     if (dto != null && dto.name != null && dto.country != null) {
-                        items.add(UniversityMapper.toEntity(dto));
+                        UniversityEntity entity = UniversityMapper.toEntity(dto);
+                        receivedById.put(entity.id, entity);
                     }
                 }
-                dao.replaceAll(items);
-                Log.i(NETWORK_TAG, "HTTP " + response.code() + "; parsed " + items.size() + " universities");
-                Log.i(DATABASE_TAG, "Room cache replaced atomically with " + items.size() + " universities");
-                syncState.postValue(SyncState.success(items.size()));
+                List<UniversityEntity> remoteItems = new ArrayList<>(receivedById.values());
+                SyncChanges changes = compareWithCache(remoteItems, dao.getAllSnapshot());
+                if (changes.hasChanges()) {
+                    dao.applyChanges(changes.upserts, changes.deletedIds);
+                    Log.i(DATABASE_TAG, "Room sync: added=" + changes.added
+                            + ", updated=" + changes.updated + ", removed=" + changes.deletedIds.size());
+                } else {
+                    Log.i(DATABASE_TAG, "Remote data unchanged; skipped Room writes ("
+                            + remoteItems.size() + " universities)");
+                }
+                Log.i(NETWORK_TAG, "HTTP " + response.code() + "; parsed " + remoteItems.size() + " universities");
+                syncState.postValue(SyncState.success(remoteItems.size()));
             } catch (Exception error) {
                 int cached = dao.count();
                 Log.w(NETWORK_TAG, "Refresh failed: " + error.getClass().getSimpleName());
@@ -82,6 +95,54 @@ public final class UniversityRepository {
                 refreshing.set(false);
             }
         });
+    }
+
+    private SyncChanges compareWithCache(List<UniversityEntity> remoteItems,
+                                         List<UniversityEntity> cachedItems) {
+        Map<String, UniversityEntity> cachedById = new HashMap<>();
+        for (UniversityEntity cached : cachedItems) cachedById.put(cached.id, cached);
+
+        List<UniversityEntity> upserts = new ArrayList<>();
+        int added = 0;
+        int updated = 0;
+        for (UniversityEntity remote : remoteItems) {
+            UniversityEntity cached = cachedById.remove(remote.id);
+            if (cached == null) {
+                upserts.add(remote);
+                added++;
+            } else if (!sameContent(cached, remote)) {
+                upserts.add(remote);
+                updated++;
+            }
+        }
+        return new SyncChanges(upserts, new ArrayList<>(cachedById.keySet()), added, updated);
+    }
+
+    private boolean sameContent(UniversityEntity left, UniversityEntity right) {
+        return left.name.equals(right.name)
+                && left.country.equals(right.country)
+                && left.alphaTwoCode.equals(right.alphaTwoCode)
+                && Objects.equals(left.stateProvince, right.stateProvince)
+                && left.domainsJson.equals(right.domainsJson)
+                && left.webPagesJson.equals(right.webPagesJson);
+    }
+
+    private static final class SyncChanges {
+        final List<UniversityEntity> upserts;
+        final List<String> deletedIds;
+        final int added;
+        final int updated;
+
+        SyncChanges(List<UniversityEntity> upserts, List<String> deletedIds, int added, int updated) {
+            this.upserts = upserts;
+            this.deletedIds = deletedIds;
+            this.added = added;
+            this.updated = updated;
+        }
+
+        boolean hasChanges() {
+            return !upserts.isEmpty() || !deletedIds.isEmpty();
+        }
     }
 
     public static final class SyncState {

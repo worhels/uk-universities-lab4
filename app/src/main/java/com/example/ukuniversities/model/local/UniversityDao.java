@@ -23,15 +23,18 @@ public interface UniversityDao {
     @Query("SELECT COUNT(*) FROM universities")
     int count();
 
+    @Query("SELECT * FROM universities ORDER BY name COLLATE NOCASE")
+    List<UniversityEntity> getAllSnapshot();
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    void insertAll(List<UniversityEntity> universities);
+    void upsertAll(List<UniversityEntity> universities);
+
+    @Query("DELETE FROM universities WHERE id IN (:ids)")
+    void deleteByIds(List<String> ids);
 
     @Transaction
-    default void replaceAll(List<UniversityEntity> universities) {
-        deleteAll();
-        insertAll(universities);
+    default void applyChanges(List<UniversityEntity> upserts, List<String> deletedIds) {
+        if (!deletedIds.isEmpty()) deleteByIds(deletedIds);
+        if (!upserts.isEmpty()) upsertAll(upserts);
     }
-
-    @Query("DELETE FROM universities")
-    void deleteAll();
 }

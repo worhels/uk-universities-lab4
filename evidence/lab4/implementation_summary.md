@@ -1,50 +1,53 @@
-# Лабораторна робота №4 — варіант 14
+# Лабораторна робота №4 — варіант 14: финальный аудит
 
-## Источник требований
+## Методичка: пункт 4.3 и вариант
 
-В `lab4.pdf`, таблица вариантов на странице 17, для варианта 14 указаны список университетов Великобритании, Hipo University Domains List, `GET http://universities.hipolabs.com/search` и Jackson. Разделы 4.3–4.5 требуют загрузку JSON, локальное сохранение и обновление, показ сохранённых данных при сетевой ошибке, MVVM, Android `ViewModel`, `LiveData`, Retrofit/OkHttp и Room. Конкретные два экрана, подробный состав полей, визуальный стиль и перечень доказательств заданы пользователем.
+PDF `lab4.pdf`, п. 4.3 (стр. 15):
 
-## Аудит окружения
+| Требование | Результат | Подтверждение |
+|---|---|---|
+| Получать JSON с удалённого сервиса через OkHttp/Retrofit | Выполнено: Retrofit вызывает `GET /search?country=United Kingdom`, ответ декодирует Jackson | `UniversityApi`, реальный Logcat HTTP 200, Jackson unit test |
+| Кешировать ответ в локальной БД и показывать его без сети | Выполнено: данные Room наблюдаются на экранах; после airplane mode, `force-stop` и нового запуска список и детали остались доступны из Room | `logcat_network.txt`, `logcat_database.txt`, `list_screen_cache.png`, `details_screen.png` |
+| Сравнивать удалённые данные с локальными и обновлять БД при изменениях | Исправлено и проверено: Repository индексирует обе выборки по стабильному SHA-256 ID, сравнивает поля, upsert-ит только новые/изменённые, удаляет отсутствующие. Идентичный ответ не вызывает SQL-записей. Изменения применяются DAO-транзакцией | `UniversityRepositoryTest`, Logcat «Remote data unchanged; skipped Room writes» |
+| Два экрана: список и детали по нажатию | Выполнено: отдельные `ListActivity` и `DetailsActivity`; детали повторно читают запись по ID из Room | AVD screenshots и `ListScreenTest` |
 
-- Android Studio установлена: build `AI-262.9437.185.2621.16467767` (`build.txt`: `AI-262.9437.185.2621.16467767`).
-- Системная Java: Eclipse Temurin 17.0.20+8. Android Studio JBR: OpenJDK 25.0.3.
-- Android SDK Platform: `android-37.0`, API level 37, extension level 22.
-- Build Tools: `36.0.0` до сборки. Первая проверочная попытка AGP 8.13.2 автоматически загрузила 35.0.0; проект затем переключён на совместимую с API 37 связку AGP 9.1.1 / Gradle 9.3.1 и явно использует имеющиеся Build Tools 36.0.0.
-- `adb` 1.0.41, platform-tools 37.0.1. AVD загружен; устройство `emulator-5554` доступно в ADB.
-- Глобальный Gradle отсутствовал; добавлен Gradle Wrapper 9.3.1 в проект.
-- AVD `Medium_Phone_API_37.0` и образ Google Play x86_64 API 37 существуют. После первичной задержки AVD завершил загрузку; на нём установлено и запущено приложение.
-- Платформа API 37 поддерживается актуальной стабильной связкой AGP 9.1.1 / Gradle 9.3.1 / JDK 17. Новую платформу SDK устанавливать не потребовалось. Системный `ANDROID_HOME` не настроен; проект использует локальный игнорируемый `local.properties`.
-- SDK и эмулятор достаточны для сборки, instrumentation и ручной проверки.
+Строка варианта 14 в таблице вариантов на стр. 17: список университетов Великобритании, Hipo University Domains List, `GET http://universities.hipolabs.com/search`, Jackson.
 
-## Реализация
+## Аудит окружения (ранее выполненная фактическая проверка)
 
-- Java, XML, `ConstraintLayout`, `RecyclerView`, Material Components; тёмная графитовая палитра, оранжевый акцент, тонкие контуры, компактные карточки и адаптивный список.
-- `model/remote`: Retrofit API, Jackson DTO; endpoint фильтруется `country=United Kingdom`.
-- `model/local`: Room entity, DAO и база. Синхронизация удаляет старый снимок и записывает новый в одной транзакции.
-- `mapper`: перенос DTO в Room entity, JSON списков и устойчивый SHA-256 идентификатор для upsert без дублей.
-- `repository`: синхронный HTTP-вызов выполняется на однопоточном executor, результат отдаётся через `LiveData`; при ошибке список остаётся в Room, состояние сообщает cache/error.
-- `viewmodel`: отдельные list/details ViewModel; поиск наблюдается через LiveData и Room-запрос, сохраняется при смене конфигурации.
-- `ui`: `ListActivity`, `DetailsActivity`, RecyclerView adapter. Экран деталей читает данные из Room и открывает только HTTP(S) адрес.
-- Сначала проверен HTTPS endpoint: соединение не установлено. HTTP endpoint ответил 200 и вернул 193 записи, все с `country = United Kingdom`. Для соответствия API методички включён cleartext только для точного домена `universities.hipolabs.com`; глобальный cleartext запрещён.
+- Android Studio: build `AI-262.9437.185.2621.16467767`.
+- Системная Java: Eclipse Temurin 17.0.20+8; JBR Android Studio: OpenJDK 25.0.3. Сборка выполнялась с JDK 17.
+- SDK Platform: Android 37.0 / API 37, extension 22; Build Tools 36.0.0.
+- ADB 1.0.41 / platform-tools 37.0.1; `emulator-5554` доступен.
+- AVD `Medium_Phone_API_37.0`, Google Play x86_64 API 37, использован для UI и instrumentation.
+- Глобальный Gradle отсутствует; репозиторий содержит Gradle Wrapper 9.3.1. AGP 9.1.1.
+- Локального оснащения достаточно, дополнительных установок для этой проверки не потребовалось. `local.properties` с путём SDK локальный и не отслеживается Git.
 
-## Проверки
+## Архитектура и стек
 
-- `assembleDebug`: прошёл; APK создан.
-- `testDebugUnitTest --rerun-tasks`: прошёл, 2 теста, 0 ошибок/падений.
-- `connectedDebugAndroidTest`: прошёл на `Medium_Phone_API_37.0`, 1 instrumentation test.
-- На AVD проверены первый сетевой запуск, 193 записи в Room, фильтр `Oxford` (2 результата), переход к деталям, landscape-поворот и airplane-mode. В offline-состоянии список сохранил 193 записи из Room и показал сетевую ошибку.
-- Выполнен второй сетевой запуск после отключения airplane mode; UI вернулся в состояние `REMOTE`.
-- Сняты реальные PNG экранов из AVD и настоящие Android Logcat для сетевого источника и Room.
+- `model/remote`: Retrofit API и Jackson DTO.
+- `model/local`: Room entity, DAO, база; чтение снапшота и атомарное применение только изменившихся строк.
+- `mapper`: DTO → Entity, списки кодируются Jackson, SHA-256 ID основан на стране/alpha code/названии и не меняется от правок домена/сайта.
+- `repository`: фоновый сетевой запрос на single-thread executor; diff remote vs Room; единичное пакетное применение; при сетевой/HTTP ошибке старые строки не очищаются и публикуются как cache.
+- `viewmodel`: list/details ViewModel и LiveData; поиск делегируется SQL-запросу Room; экран деталей наблюдает Room по ID.
+- `ui`: XML activities, RecyclerView adapter, ConstraintLayout. Тёмная графитовая тема, оранжевый акцент, крупная типографика и округлённые карточки.
+- Зависимости приложения: AppCompat 1.7.1, Material 1.13.0, ConstraintLayout 2.2.1, RecyclerView 1.4.0, Lifecycle LiveData/ViewModel 2.9.4, Room 2.7.2, Retrofit 2.11.0, Jackson Databind 2.18.3. Тесты: JUnit 4.13.2, AndroidX Core Testing 2.2.0, MockWebServer 4.12.0, AndroidX Test/Espresso.
+- Разрешён cleartext только для `universities.hipolabs.com`; глобальный cleartext запрещён. HTTPS preflight с хоста не установил соединение, а HTTP endpoint методички ответил 200.
 
-## Состав evidence
+## Результаты проверок
 
-- `assembleDebug.log`, `build_results.txt` — реальный вывод Gradle и HTTP preflight.
-- `testDebugUnitTest.log`, `test_results.txt` — вывод и итог unit-тестов.
-- `connectedDebugAndroidTest.log` — успешный запуск instrumentation на API 37.
-- `logcat_network.txt`, `logcat_database.txt` — Logcat успешных сетевых обновлений и offline fallback из Room.
-- `source_files.txt` — перечень файлов проекта.
-- `list_screen.png`, `list_screen_loaded.png`, `list_screen_cache.png`, `list_screen_search.png`, `details_screen.png`, `details_screen_landscape.png`, `error_state.png` — снимки реального UI с AVD.
+- `assembleDebug`: BUILD SUCCESSFUL.
+- `testDebugUnitTest --rerun-tasks`: 6 тестов успешно. Проверяются Jackson snake-case JSON, mapper, добавление, изменение, отсутствие изменений и пропуск Room writes, дедупликация ответа, сохранность кеша при HTTP 503, локальный поиск.
+- `connectedDebugAndroidTest --rerun-tasks`: 2 теста успешно на Medium_Phone_API_37.0 (API 37), включая SQL-поиск Room.
+- Ручной offline smoke test: после успешного сетевого наполнения кеша включён airplane mode; приложение принудительно закрыто через `am force-stop` и запущено заново. Logcat фиксирует `UnknownHostException` и `Using Room cache with 192 universities`; список отображает 192 записи из Room. Нажатие на запись открыло экран деталей с бейджем `Loaded from cache`. Ни список, ни детали не зависят от доступности API.
+- Реальная синхронизация: в Logcat есть `Remote data unchanged; skipped Room writes (192 universities)` при идентичном следующем ответе; повторные строки не создают дубликаты. Контролируемые добавление/изменение/удаление проверены отдельно с MockWebServer и не выдаются за ответы реального API.
+- Поиск, переход в детали, поворот и offline список ранее проверены на том же AVD; скриншоты сделаны настоящим `adb screencap`.
+- Gradle сообщает, что часть используемых возможностей устареет к Gradle 10; текущая связка и сборка успешны.
+
+## Evidence
+
+`evidence/lab4/` содержит реальные AVD PNG, сетевой и Room Logcat, вывод сборки и unit/instrumentation тестов, а также перечень исходников. Неуспешные промежуточные прогоны после исправления test harness не считаются финальным результатом; итоговые логи перезаписываются успешными финальными запусками.
 
 ## Ограничения
 
-Проверки выполнены на эмуляторе API 37, но не на физическом устройстве. HTTPS endpoint с компьютера не принял соединение; приложение использует HTTP из методички и разрешает cleartext только для нужного домена.
+Проверка проведена на эмуляторе API 37, не на физическом устройстве. Отключение питания/сети реального устройства отдельно не моделировалось.

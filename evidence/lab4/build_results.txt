@@ -1,8 +1,3 @@
-Android Gradle Plugin 9.1.1 / Gradle 9.3.1 / JDK 17
-compileSdk 37; installed SDK Build Tools 36.0.0
-assembleDebug exit: 0 (started 2026-12-05T06:45:59)
-testDebugUnitTest --rerun-tasks exit: 0 (started 2026-12-05T06:46:01)
-connectedDebugAndroidTest: BUILD SUCCESSFUL on Medium_Phone_API_37.0 (one instrumentation test)
-Host API preflight: HTTP 200, 193 UK records; Android logcat also records HTTP 200 and Room transaction
-Manual: remote loading, search to 2 Oxford results, details navigation, offline Room fallback (193 records), and landscape rotation observed on API 37 AVD
-APK: outputs/UKUniversitiesLab4.apk
+assembleDebug exit: 0
+testDebugUnitTest exit: 0
+connectedDebugAndroidTest exit: 0

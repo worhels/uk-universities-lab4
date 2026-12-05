@@ -21,15 +21,16 @@ public final class UniversityMapper {
     public static UniversityEntity toEntity(UniversityDto dto) {
         String name = clean(dto.name);
         String country = clean(dto.country);
+        String alphaTwoCode = clean(dto.alphaTwoCode);
         List<String> domains = safeList(dto.domains);
         List<String> websites = safeList(dto.webPages);
-        String identity = country + "|" + name + "|" + String.join(",", domains);
+        String identity = country + "|" + alphaTwoCode + "|" + name;
         try {
             byte[] digest = MessageDigest.getInstance("SHA-256")
                     .digest(identity.getBytes(StandardCharsets.UTF_8));
             StringBuilder id = new StringBuilder();
             for (byte value : digest) id.append(String.format("%02x", value));
-            return new UniversityEntity(id.toString(), name, country, clean(dto.alphaTwoCode),
+            return new UniversityEntity(id.toString(), name, country, alphaTwoCode,
                     dto.stateProvince, write(domains), write(websites));
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException("SHA-256 is not available", e);

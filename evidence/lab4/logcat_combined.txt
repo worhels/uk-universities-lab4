@@ -1,0 +1,18 @@
+12-05 04:59:05.468  8067  8094 I UniversityNetwork: GET /search?country=United%20Kingdom
+12-05 04:59:06.506  8067  8094 I UniversityDatabase: Room sync: added=192, updated=0, removed=0
+12-05 04:59:06.506  8067  8094 I UniversityNetwork: HTTP 200; parsed 192 universities
+12-05 04:59:07.938  8067  8094 I UniversityNetwork: GET /search?country=United%20Kingdom
+12-05 04:59:08.234  8067  8094 I UniversityDatabase: Remote data unchanged; skipped Room writes (192 universities)
+12-05 04:59:08.234  8067  8094 I UniversityNetwork: HTTP 200; parsed 192 universities
+12-05 04:59:54.920  8220  8238 I UniversityNetwork: GET /search?country=United%20Kingdom
+12-05 04:59:54.984  8220  8238 W UniversityNetwork: Refresh failed: UnknownHostException
+12-05 04:59:54.984  8220  8238 I UniversityDatabase: Using Room cache with 192 universities
+12-05 05:02:05.367  8594  8618 I UniversityNetwork: GET /search?country=United%20Kingdom
+12-05 05:02:05.417  8594  8618 W UniversityNetwork: Refresh failed: UnknownHostException
+12-05 05:02:05.417  8594  8618 I UniversityDatabase: Using Room cache with 192 universities
+12-05 05:03:02.934  9086  9115 I UniversityNetwork: GET /search?country=United%20Kingdom
+12-05 05:03:04.309  9086  9115 I UniversityDatabase: Room sync: added=192, updated=0, removed=0
+12-05 05:03:04.309  9086  9115 I UniversityNetwork: HTTP 200; parsed 192 universities
+12-05 05:04:56.355  9353  9372 I UniversityNetwork: GET /search?country=United%20Kingdom
+12-05 05:04:56.445  9353  9372 W UniversityNetwork: Refresh failed: UnknownHostException
+12-05 05:04:56.446  9353  9372 I UniversityDatabase: Using Room cache with 192 universities
