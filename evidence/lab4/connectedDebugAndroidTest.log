@@ -1,0 +1,8 @@
+Command: .\gradlew.bat connectedDebugAndroidTest
+
+> Task :app:connectedDebugAndroidTest FAILED
+
+Execution failed for task ':app:connectedDebugAndroidTest'.
+> com.android.builder.testing.api.DeviceException: No connected devices!
+
+Instrumentation APK compilation succeeded. No connected Android test ran.

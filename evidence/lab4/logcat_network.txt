@@ -1,0 +1,5 @@
+Android Logcat network evidence was not captured.
+
+The AVD Medium_Phone_API_37.0 was present in the SDK configuration, but `adb devices -l` returned only the header `List of devices attached` with no serials. The Android app therefore could not be started and there are no genuine app network log lines to include.
+
+Separate host preflight (not Android Logcat): HTTP GET http://universities.hipolabs.com/search?country=United%20Kingdom returned HTTP 200 with 193 JSON records. See build_results.txt.

@@ -1,0 +1,4 @@
+Unit test XML: tests=2, failures=0, errors=0, skipped=0
+Instrumentation: connectedDebugAndroidTest compiled APK, runtime failed before test launch with DeviceException: No connected devices.
+Manual checks: Android network, cache, offline, search, details navigation and rotation were not run because adb had no connected device.
+Host API probe: passed separately; HTTP 200 and 193 returned UK records; this does not verify Android networking.

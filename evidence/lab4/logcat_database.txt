@@ -1,0 +1,3 @@
+Android Logcat database evidence was not captured.
+
+The AVD did not register with adb, and the app was not installed or run. No genuine Room/database log lines are available. See test_results.txt and implementation_summary.md.
