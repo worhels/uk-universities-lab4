@@ -1,5 +1,5 @@
 testDebugUnitTest: tests=2, failures=0, errors=0, skipped=0
-connectedDebugAndroidTest: tests=, failures=, errors=, skipped=; device=Medium_Phone_API_37.0 API 37
+connectedDebugAndroidTest: tests=1, failures=0, errors=0, skipped=0; device=Medium_Phone_API_37.0 API 37.
 Manual: remote GET 200/193 rows, Room cached 193, search Oxford=2 results, details navigation, rotation and offline fallback verified on AVD.
 Offline Logcat: UnknownHostException; Room cache remained visible with 193 records.
 Screenshots: list_screen.png, list_screen_loaded.png, list_screen_cache.png, list_screen_search.png, details_screen.png, details_screen_landscape.png, error_state.png are actual AVD captures.
