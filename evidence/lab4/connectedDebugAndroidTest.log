@@ -3,14 +3,19 @@
 > Task :app:generateDebugResources
 > Task :app:packageDebugResources
 > Task :app:processDebugNavigationResources
-> Task :app:parseDebugLocalResources
 > Task :app:mapDebugSourceSetPaths
-> Task :app:generateDebugRFile
-> Task :app:javaPreCompileDebug
+> Task :app:parseDebugLocalResources
 > Task :app:compileDebugNavigationResources
+> Task :app:javaPreCompileDebug
 > Task :app:checkDebugAarMetadata
+> Task :app:generateDebugRFile
 > Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:mergeDebugResources
+
 > Task :app:compileDebugJavaWithJavac
+
+Note: C:\Users\zenac\Documents\Codex\2026-12-05\4-14-1-1-android-studio\app\src\main\java\com\example\ukuniversities\ui\EdgeToEdge.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :app:processDebugMainManifest
@@ -26,22 +31,22 @@
 > Task :app:compressDebugAssets
 > Task :app:generateDebugAndroidTestRFile
 > Task :app:processDebugJavaRes
+> Task :app:processDebugManifestForPackage
 > Task :app:desugarDebugFileDependencies
 > Task :app:mergeDebugJniLibFolders
 > Task :app:mergeDebugNativeLibs NO-SOURCE
 > Task :app:stripDebugDebugSymbols NO-SOURCE
 > Task :app:validateSigningDebug
+> Task :app:checkDebugDuplicateClasses
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
 > Task :app:generateDebugAndroidTestAssets UP-TO-DATE
-> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeLibDexDebug
 > Task :app:mergeDebugAndroidTestAssets
 > Task :app:compressDebugAndroidTestAssets
-> Task :app:mergeLibDexDebug
 > Task :app:desugarDebugAndroidTestFileDependencies
 > Task :app:checkDebugAndroidTestDuplicateClasses
 > Task :app:checkDebugAndroidTestAarMetadata
-> Task :app:mergeDebugResources
 > Task :app:mapDebugAndroidTestSourceSetPaths
 > Task :app:compileDebugAndroidTestNavigationResources
 > Task :app:mergeLibDexDebugAndroidTest
@@ -50,17 +55,16 @@
 > Task :app:mergeDebugAndroidTestJniLibFolders
 > Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
 > Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
-> Task :app:processDebugManifestForPackage
 > Task :app:validateSigningDebugAndroidTest
 > Task :app:writeDebugAndroidTestSigningConfigVersions
 > Task :app:mergeExtDexDebugAndroidTest
 > Task :app:processDebugAndroidTestResources
 > Task :app:mergeDebugJavaResource
 > Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
 > Task :app:bundleDebugClassesToCompileJar
 > Task :app:dexBuilderDebug
 > Task :app:compileDebugAndroidTestKotlin NO-SOURCE
+> Task :app:mergeExtDexDebug
 > Task :app:compileDebugAndroidTestJavaWithJavac
 > Task :app:processDebugAndroidTestJavaRes NO-SOURCE
 > Task :app:mergeProjectDexDebug
@@ -71,8 +75,8 @@
 > Task :app:createDebugAndroidTestApkListingFileRedirect
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
-Starting 3 tests on Medium_Phone_API_37.0(AVD) - 17
-Finished 3 tests on Medium_Phone_API_37.0(AVD) - 17
+Starting 4 tests on Medium_Phone_API_37.0(AVD) - 17
+Finished 4 tests on Medium_Phone_API_37.0(AVD) - 17
 > Task :app:connectedDebugAndroidTest
 
 [Incubating] Problems report is available at: file:///C:/Users/zenac/Documents/Codex/2026-12-05/4-14-1-1-android-studio/build/reports/problems/problems-report.html
@@ -83,6 +87,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 12s
+BUILD SUCCESSFUL in 16s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.1/userguide/configuration_cache_enabling.html

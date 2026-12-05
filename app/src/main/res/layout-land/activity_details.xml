@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/detailsRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp">
+
+    <LinearLayout
+        android:id="@+id/detailTopBar"
+        android:layout_width="0dp"
+        android:layout_height="46dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/backButton"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="Back"
+            android:text="←"
+            android:textColor="@color/text_primary"
+            android:textSize="21sp"
+            app:cornerRadius="12dp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:fontFamily="monospace" android:letterSpacing="0.12" android:text="INSTITUTION PROFILE" android:textColor="@color/text_secondary" android:textSize="9sp" android:textStyle="bold" />
+        <TextView android:id="@+id/detailSourceBadge" android:layout_width="wrap_content" android:layout_height="28dp" android:background="@drawable/bg_status_remote" android:gravity="center" android:paddingStart="9dp" android:paddingEnd="9dp" android:text="REMOTE" android:textColor="@color/accent" android:textSize="8sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/detailContent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:alpha="0"
+        android:orientation="horizontal"
+        android:translationY="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/detailTopBar">
+
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="7dp"
+            android:layout_weight="0.88"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:paddingBottom="10dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingEnd="7dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:background="@drawable/bg_eyebrow" android:fontFamily="monospace" android:paddingStart="8dp" android:paddingTop="5dp" android:paddingEnd="8dp" android:paddingBottom="5dp" android:text="UNIVERSITY / UNITED KINGDOM" android:textColor="@color/accent" android:textSize="8sp" android:textStyle="bold" />
+                <TextView android:id="@+id/detailName" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:fontFamily="sans-serif-medium" android:letterSpacing="-0.025" android:textColor="@color/text_primary" android:textSize="25sp" android:textStyle="bold" />
+                <TextView android:id="@+id/detailLocation" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:drawableStart="@drawable/ic_location_dot" android:drawablePadding="6dp" android:gravity="center_vertical" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="11dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="IDENTIFIERS" android:textColor="@color/text_secondary" android:textSize="8sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:fontFamily="monospace" android:text="ALPHA TWO CODE" android:textColor="@color/text_tertiary" android:textSize="7sp" />
+                    <TextView android:id="@+id/detailCode" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="7dp" android:layout_marginBottom="6dp" android:background="@color/line" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="STATE / PROVINCE" android:textColor="@color/text_tertiary" android:textSize="7sp" />
+                    <TextView android:id="@+id/detailProvince" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/text_primary" android:textSize="11sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_provenance" android:orientation="vertical" android:padding="11dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="RECORD METADATA" android:textColor="@color/text_secondary" android:textSize="8sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:fontFamily="monospace" android:text="ROOM RECORD KEY" android:textColor="@color/text_tertiary" android:textSize="7sp" />
+                    <TextView android:id="@+id/recordIdValue" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:fontFamily="monospace" android:textColor="@color/accent_soft_text" android:textSize="8sp" android:textIsSelectable="true" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="8dp" android:background="@color/line" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="SOURCE" android:textColor="@color/text_tertiary" android:textSize="7sp" />
+                            <TextView android:id="@+id/detailSourceValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="@color/text_primary" android:textSize="9sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="SYNC STATE" android:textColor="@color/text_tertiary" android:textSize="7sp" />
+                            <TextView android:id="@+id/detailSource" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="@color/accent" android:textSize="9sp" android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="DOMAINS" android:textColor="@color/text_tertiary" android:textSize="7sp" />
+                            <TextView android:id="@+id/metadataDomainCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="@color/text_primary" android:textSize="9sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="WEB PAGES" android:textColor="@color/text_tertiary" android:textSize="7sp" />
+                            <TextView android:id="@+id/metadataPageCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="@color/text_primary" android:textSize="9sp" android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="8dp" android:layout_marginBottom="6dp" android:background="@color/line" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="LAST SUCCESSFUL SYNC" android:textColor="@color/text_tertiary" android:textSize="7sp" />
+                    <TextView android:id="@+id/detailLastSync" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="@color/text_secondary" android:textSize="9sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="7dp"
+            android:layout_weight="1.12"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:paddingBottom="10dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="7dp" android:paddingEnd="2dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFamily="monospace" android:letterSpacing="0.1" android:text="DOMAINS" android:textColor="@color/text_secondary" android:textSize="8sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/domainCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_tertiary" android:textSize="7sp" android:textStyle="bold" />
+                </LinearLayout>
+                <TextView android:id="@+id/detailDomains" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:background="@drawable/bg_card" android:lineSpacingExtra="4dp" android:padding="11dp" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFamily="monospace" android:letterSpacing="0.1" android:text="WEB PAGES" android:textColor="@color/text_secondary" android:textSize="8sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/webPageCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_tertiary" android:textSize="7sp" android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/detailWebPages" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="11dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/openWebsite"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="12dp"
+                    android:text="OPEN WEBSITE"
+                    android:textAllCaps="false"
+                    android:textColor="@color/ink"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/accent"
+                    app:cornerRadius="14dp"
+                    app:icon="@drawable/ic_arrow_outward"
+                    app:iconGravity="textEnd"
+                    app:iconTint="@color/ink" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

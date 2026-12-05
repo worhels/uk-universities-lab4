@@ -1,6 +1,7 @@
 package com.example.ukuniversities.ui.list;
 
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -68,6 +69,15 @@ public final class UniversityAdapter extends ListAdapter<UniversityEntity, Unive
         holder.source.setBackgroundResource(cached ? R.drawable.bg_status_cache : R.drawable.bg_status_remote);
         String initials = university.name.trim().isEmpty() ? "U" : university.name.trim().substring(0, 1).toUpperCase();
         holder.initials.setText(initials);
+        holder.itemView.setOnTouchListener((view, event) -> {
+            if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                view.animate().scaleX(0.985f).scaleY(0.985f).setDuration(85L).start();
+            } else if (event.getActionMasked() == MotionEvent.ACTION_UP
+                    || event.getActionMasked() == MotionEvent.ACTION_CANCEL) {
+                view.animate().scaleX(1f).scaleY(1f).setDuration(110L).start();
+            }
+            return false;
+        });
         holder.itemView.setOnClickListener(view -> listener.onUniversityClick(university));
     }
 

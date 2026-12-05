@@ -1,5 +1,3 @@
-12-05 05:25:32.304 11817 11882 I UniversityDatabase: Room sync: added=192, updated=0, removed=0
-12-05 05:25:58.879 12006 12029 I UniversityDatabase: Using Room cache with 192 universities
-12-05 05:26:36.402 12248 12306 I UniversityDatabase: Using Room cache with 192 universities
-12-05 05:26:44.481 12248 12306 I UniversityDatabase: Remote data unchanged; skipped Room writes (192 universities)
-12-05 05:26:51.044 12434 12454 I UniversityDatabase: Using Room cache with 192 universities
+12-05 06:26:48.438 I/UniversityDatabase(15656): Remote data unchanged; skipped Room writes (192 universities)
+12-05 06:33:50.539 I/UniversityDatabase(16742): Room sync: added=192, updated=0, removed=0
+12-05 06:34:59.965 I/UniversityDatabase(16932): Using Room cache with 192 universities

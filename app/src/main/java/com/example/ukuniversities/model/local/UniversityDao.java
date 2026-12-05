@@ -23,6 +23,9 @@ public interface UniversityDao {
     @Query("SELECT COUNT(*) FROM universities")
     int count();
 
+    @Query("SELECT COUNT(*) FROM universities")
+    LiveData<Integer> observeCount();
+
     @Query("SELECT * FROM universities ORDER BY name COLLATE NOCASE")
     List<UniversityEntity> getAllSnapshot();
 

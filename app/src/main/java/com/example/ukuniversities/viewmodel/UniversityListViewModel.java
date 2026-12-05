@@ -14,13 +14,19 @@ public final class UniversityListViewModel extends ViewModel {
     private final UniversityRepository repository;
     private final MutableLiveData<String> query = new MutableLiveData<>("");
     private final LiveData<List<UniversityEntity>> universities;
+    private final LiveData<List<UniversityEntity>> directory;
+    private final LiveData<Integer> totalCount;
 
     public UniversityListViewModel(UniversityRepository repository) {
         this.repository = repository;
         universities = Transformations.switchMap(query, repository::observeUniversities);
+        directory = repository.observeUniversities(null);
+        totalCount = repository.observeTotalCount();
     }
 
     public LiveData<List<UniversityEntity>> getUniversities() { return universities; }
+    public LiveData<List<UniversityEntity>> getDirectory() { return directory; }
+    public LiveData<Integer> getTotalCount() { return totalCount; }
     public LiveData<UniversityRepository.SyncState> getSyncState() { return repository.getSyncState(); }
     public LiveData<String> getQuery() { return query; }
     public void setQuery(String value) { query.setValue(value); }

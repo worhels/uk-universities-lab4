@@ -1,9 +1,22 @@
-testDebugUnitTest: tests=6, failures=0, errors=0, skipped=0
-  UniversityMapperTest: 3 (Jackson deserialization and mapper)
-  UniversityRepositoryTest: 3 (add/update/no-change, deduplication, HTTP 503 cache retention, local query)
-connectedDebugAndroidTest: tests=3, failures=0, errors=0, skipped=0; Medium_Phone_API_37.0 (API 37)
-  UniversityDaoTest: 2 (Room search by name and case-insensitive domain)
-  ListScreenTest: 1 (list header and search field)
-Manual AVD: remote load, domain search, empty state, details, landscape, then airplane mode + force-stop + relaunch; 192 Room records remained available in list/details.
-Logcat: identical remote response skipped Room writes; offline restart logged UnknownHostException and Room fallback.
-MockWebServer replies are controlled test fixtures, not live API responses. PNGs are actual adb screencap captures.
+Final test results
+
+assembleDebug: BUILD SUCCESSFUL.
+
+Unit tests: 6 passed, 0 failures, 0 errors.
+- UniversityMapperTest (3): Jackson JSON deserialization, DTO/entity mapping, malformed/missing fields.
+- UniversityRepositoryTest (3): add/update/deduplicate and skip identical API payload; preserve cache on HTTP 503; Room search results remain separate from total Room record count.
+
+Connected instrumentation tests: 4 passed, 0 failures, 0 errors on Medium_Phone_API_37.0 (API 37).
+- UniversityDaoTest (2): case-insensitive name search and domain search in Room.
+- ListScreenTest (2): directory/search/chart/counter controls; no-match state and Clear Search action.
+
+Manual checks on the installed debug APK:
+- Remote API load: 192 records.
+- Domain search while offline: one Room result, with 192 total records.
+- Clear query and empty state behavior.
+- Details from Room, including source, record key, and sync timestamp.
+- Portrait and dedicated landscape layouts.
+- Offline restart after force-stop with Wi-Fi and airplane mode disabled/enabled respectively; list and details loaded from Room.
+- Last sync stayed at the saved successful request time after restart.
+
+Remote API calls above are real emulator requests. MockWebServer controlled replies are used only by unit tests.

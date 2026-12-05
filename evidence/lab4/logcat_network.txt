@@ -1,10 +1,6 @@
-12-05 05:25:31.232 11817 11882 I UniversityNetwork: GET /search?country=United%20Kingdom
-12-05 05:25:32.304 11817 11882 I UniversityNetwork: HTTP 200; parsed 192 universities
-12-05 05:25:58.810 12006 12029 I UniversityNetwork: GET /search?country=United%20Kingdom
-12-05 05:25:58.879 12006 12029 W UniversityNetwork: Refresh failed: UnknownHostException
-12-05 05:26:36.355 12248 12306 I UniversityNetwork: GET /search?country=United%20Kingdom
-12-05 05:26:36.402 12248 12306 W UniversityNetwork: Refresh failed: UnknownHostException
-12-05 05:26:43.653 12248 12306 I UniversityNetwork: GET /search?country=United%20Kingdom
-12-05 05:26:44.481 12248 12306 I UniversityNetwork: HTTP 200; parsed 192 universities
-12-05 05:26:51.000 12434 12454 I UniversityNetwork: GET /search?country=United%20Kingdom
-12-05 05:26:51.044 12434 12454 W UniversityNetwork: Refresh failed: UnknownHostException
+12-05 06:26:47.087 I/UniversityNetwork(15656): GET /search?country=United%20Kingdom
+12-05 06:26:48.439 I/UniversityNetwork(15656): HTTP 200; parsed 192 universities
+12-05 06:33:49.170 I/UniversityNetwork(16742): GET /search?country=United%20Kingdom
+12-05 06:33:50.539 I/UniversityNetwork(16742): HTTP 200; parsed 192 universities
+12-05 06:34:59.908 I/UniversityNetwork(16932): GET /search?country=United%20Kingdom
+12-05 06:34:59.965 W/UniversityNetwork(16932): Refresh failed: UnknownHostException

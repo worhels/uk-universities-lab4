@@ -72,6 +72,8 @@ public final class UniversityRepositoryTest {
         UniversityRepository.SyncState first = refreshAndAwait(false, 1);
 
         assertEquals(2, first.count);
+        assertTrue("A successful refresh must include its completion timestamp",
+                first.lastSuccessfulSyncAt > 0L);
         assertEquals(2, dao.size());
         assertEquals(1, dao.upsertCalls);
         assertEquals(0, dao.deleteCalls);
@@ -112,6 +114,7 @@ public final class UniversityRepositoryTest {
 
         assertEquals(UniversityRepository.SOURCE_CACHE, result.source);
         assertNotNull(result.error);
+        assertEquals(0L, result.lastSuccessfulSyncAt);
         assertEquals(1, result.count);
         assertEquals(1, dao.size());
         assertEquals(cached.webPagesJson, dao.findByName("Oxford University").webPagesJson);
@@ -129,6 +132,7 @@ public final class UniversityRepositoryTest {
 
         assertEquals(1, result.size());
         assertEquals("University of Oxford", result.get(0).name);
+        assertEquals(2, observeCountOnce(repository.observeTotalCount()));
         assertEquals(0, server.getRequestCount());
     }
 
@@ -163,6 +167,20 @@ public final class UniversityRepositoryTest {
         boolean delivered = ready.await(5, TimeUnit.SECONDS);
         liveData.removeObserver(observer);
         assertTrue("Room search result was not delivered", delivered);
+        return value.get();
+    }
+
+    private int observeCountOnce(LiveData<Integer> liveData) throws InterruptedException {
+        CountDownLatch ready = new CountDownLatch(1);
+        AtomicReference<Integer> value = new AtomicReference<>();
+        Observer<Integer> observer = count -> {
+            value.set(count);
+            ready.countDown();
+        };
+        liveData.observeForever(observer);
+        boolean delivered = ready.await(5, TimeUnit.SECONDS);
+        liveData.removeObserver(observer);
+        assertTrue("Room total count was not delivered", delivered);
         return value.get();
     }
 
@@ -227,6 +245,11 @@ public final class UniversityRepositoryTest {
                 for (UniversityEntity value : values) if (value.id.equals(id)) return value;
                 return null;
             });
+        }
+
+        @Override
+        public LiveData<Integer> observeCount() {
+            return Transformations.map(all, List::size);
         }
 
         @Override

@@ -49,6 +49,10 @@ public final class UniversityRepository {
         return dao.observeById(id);
     }
 
+    public LiveData<Integer> observeTotalCount() {
+        return dao.observeCount();
+    }
+
     public LiveData<SyncState> getSyncState() {
         return syncState;
     }
@@ -81,7 +85,8 @@ public final class UniversityRepository {
                             + remoteItems.size() + " universities)");
                 }
                 Log.i(NETWORK_TAG, "HTTP " + response.code() + "; parsed " + remoteItems.size() + " universities");
-                syncState.postValue(SyncState.success(remoteItems.size()));
+                long successfulSyncAt = System.currentTimeMillis();
+                syncState.postValue(SyncState.success(remoteItems.size(), successfulSyncAt));
             } catch (Exception error) {
                 int cached = dao.count();
                 Log.w(NETWORK_TAG, "Refresh failed: " + error.getClass().getSimpleName());
@@ -150,18 +155,27 @@ public final class UniversityRepository {
         public final String source;
         public final String error;
         public final int count;
+        public final long lastSuccessfulSyncAt;
 
-        private SyncState(boolean loading, String source, String error, int count) {
+        private SyncState(boolean loading, String source, String error, int count,
+                          long lastSuccessfulSyncAt) {
             this.loading = loading;
             this.source = source;
             this.error = error;
             this.count = count;
+            this.lastSuccessfulSyncAt = lastSuccessfulSyncAt;
         }
 
-        static SyncState idle() { return new SyncState(false, SOURCE_CACHE, null, 0); }
-        static SyncState loading() { return new SyncState(true, SOURCE_CACHE, null, 0); }
-        static SyncState success(int count) { return new SyncState(false, SOURCE_REMOTE, null, count); }
-        static SyncState cached(String error, int count) { return new SyncState(false, SOURCE_CACHE, error, count); }
-        static SyncState error(String error) { return new SyncState(false, SOURCE_CACHE, error, 0); }
+        static SyncState idle() { return new SyncState(false, SOURCE_CACHE, null, 0, 0L); }
+        static SyncState loading() { return new SyncState(true, SOURCE_CACHE, null, 0, 0L); }
+        static SyncState success(int count, long syncAt) {
+            return new SyncState(false, SOURCE_REMOTE, null, count, syncAt);
+        }
+        static SyncState cached(String error, int count) {
+            return new SyncState(false, SOURCE_CACHE, error, count, 0L);
+        }
+        static SyncState error(String error) {
+            return new SyncState(false, SOURCE_CACHE, error, 0, 0L);
+        }
     }
 }

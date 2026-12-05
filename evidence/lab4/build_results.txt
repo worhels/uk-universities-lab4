@@ -1,3 +1,16 @@
-assembleDebug exit: 0
-testDebugUnitTest exit: 0
-connectedDebugAndroidTest exit: 0
+Lab 4 final UI refinement build
+
+assembleDebug: PASS (exit 0)
+testDebugUnitTest: PASS (6 tests, 0 failures/errors)
+connectedDebugAndroidTest: PASS (4 tests, 0 failures/errors), Medium_Phone_API_37.0 (API 37)
+
+Manual emulator verification (API 37):
+- Remote API response loaded and 192 records were persisted to Room.
+- The real A-Z chart was drawn from all 192 local records.
+- Room RECORDS remained 192 while a domain query showed RESULTS 1.
+- No-match search showed the custom empty state; Clear Search restored the list.
+- Details opened from the list and showed the actual Room primary key and metadata.
+- Both portrait and dedicated two-column landscape layouts were captured.
+- Offline test: airplane mode enabled, Wi-Fi disabled, app force-stopped, then relaunched. GET failed with UnknownHostException; Room returned 192 records and details opened from cache.
+- Last successful sync remained 6:33 AM after force-stop/relaunch at 6:35 AM; it was not recomputed from current time.
+- PNG evidence files are direct adb screencap captures from the emulator.
