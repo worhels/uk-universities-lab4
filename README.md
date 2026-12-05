@@ -29,4 +29,4 @@ The app uses the HTTP endpoint required by the lab. Cleartext is permitted only 
 
 ## Verification status
 
-Build and local unit tests pass. The API responds from the host machine. Instrumentation and real-device screenshots still require an AVD or device that is visible to `adb devices`; current evidence and test limitations are in `evidence/lab4/`.
+Build, unit tests, and connected instrumentation pass on the API 37 AVD. Remote loading, Room cache/offline fallback, search, details, and rotation were manually checked. Real screenshots and Logcat are in `evidence/lab4/`.

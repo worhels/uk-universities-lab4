@@ -10,11 +10,11 @@
 - Системная Java: Eclipse Temurin 17.0.20+8. Android Studio JBR: OpenJDK 25.0.3.
 - Android SDK Platform: `android-37.0`, API level 37, extension level 22.
 - Build Tools: `36.0.0` до сборки. Первая проверочная попытка AGP 8.13.2 автоматически загрузила 35.0.0; проект затем переключён на совместимую с API 37 связку AGP 9.1.1 / Gradle 9.3.1 и явно использует имеющиеся Build Tools 36.0.0.
-- `adb` 1.0.41, platform-tools 37.0.1. Сервер запускается, но `adb devices -l` не показывает устройств.
+- `adb` 1.0.41, platform-tools 37.0.1. AVD загружен; устройство `emulator-5554` доступно в ADB.
 - Глобальный Gradle отсутствовал; добавлен Gradle Wrapper 9.3.1 в проект.
-- AVD `Medium_Phone_API_37.0` и образ Google Play x86_64 API 37 существуют. Запущенный процесс не зарегистрировался в ADB. Поэтому установка/запуск приложения на AVD и визуальная проверка не завершены.
+- AVD `Medium_Phone_API_37.0` и образ Google Play x86_64 API 37 существуют. После первичной задержки AVD завершил загрузку; на нём установлено и запущено приложение.
 - Платформа API 37 поддерживается актуальной стабильной связкой AGP 9.1.1 / Gradle 9.3.1 / JDK 17. Новую платформу SDK устанавливать не потребовалось. Системный `ANDROID_HOME` не настроен; проект использует локальный игнорируемый `local.properties`.
-- В целом SDK для сборки доступен. Не хватает рабочего подключённого устройства в ADB для instrumentation и ручных сценариев.
+- SDK и эмулятор достаточны для сборки, instrumentation и ручной проверки.
 
 ## Реализация
 
@@ -31,20 +31,20 @@
 
 - `assembleDebug`: прошёл; APK создан.
 - `testDebugUnitTest --rerun-tasks`: прошёл, 2 теста, 0 ошибок/падений.
-- `connectedDebugAndroidTest`: instrumentation APK собран, выполнение остановлено Gradle с `DeviceException: No connected devices!`.
-- Ручные network/cache/search/details/rotation/offline сценарии не выполнены, поскольку устройство недоступно в ADB. В частности, успешный запрос с PowerShell проверяет доступность API на компьютере, а не сетевой вызов из Android.
-- Реальные скриншоты экранов и Android Logcat не получены. PNG не создавались, чтобы не выдавать макеты или заглушки за снимки приложения. `error_state.png` также не создавался: состояние ошибки в Android не наблюдалось.
+- `connectedDebugAndroidTest`: прошёл на `Medium_Phone_API_37.0`, 1 instrumentation test.
+- На AVD проверены первый сетевой запуск, 193 записи в Room, фильтр `Oxford` (2 результата), переход к деталям, landscape-поворот и airplane-mode. В offline-состоянии список сохранил 193 записи из Room и показал сетевую ошибку.
+- Выполнен второй сетевой запуск после отключения airplane mode; UI вернулся в состояние `REMOTE`.
+- Сняты реальные PNG экранов из AVD и настоящие Android Logcat для сетевого источника и Room.
 
 ## Состав evidence
 
 - `assembleDebug.log`, `build_results.txt` — реальный вывод Gradle и HTTP preflight.
 - `testDebugUnitTest.log`, `test_results.txt` — вывод и итог unit-тестов.
-- `connectedDebugAndroidTest.log` — отказ из-за отсутствия подключённого устройства.
-- `logcat_network.txt`, `logcat_database.txt` — статус невозможности получить Logcat при пустом списке устройств ADB.
+- `connectedDebugAndroidTest.log` — успешный запуск instrumentation на API 37.
+- `logcat_network.txt`, `logcat_database.txt` — Logcat успешных сетевых обновлений и offline fallback из Room.
 - `source_files.txt` — перечень файлов проекта.
-
-Ожидаемые PNG `list_screen.png`, `list_screen_loaded.png`, `list_screen_cache.png`, `list_screen_search.png`, `details_screen.png`, `details_screen_landscape.png` не приложены: Android UI на эмуляторе не запускался.
+- `list_screen.png`, `list_screen_loaded.png`, `list_screen_cache.png`, `list_screen_search.png`, `details_screen.png`, `details_screen_landscape.png`, `error_state.png` — снимки реального UI с AVD.
 
 ## Ограничения
 
-До исправления/запуска AVD остаются неподтверждёнными instrumentation, фактическая работа приложения на устройстве, кэширование реального ответа в Room и полный набор пользовательских сценариев. Для их выполнения запустите `Medium_Phone_API_37.0` в Android Studio так, чтобы он появился в `adb devices`, затем повторите `connectedDebugAndroidTest` и съёмку экранов.
+Проверки выполнены на эмуляторе API 37, но не на физическом устройстве. HTTPS endpoint с компьютера не принял соединение; приложение использует HTTP из методички и разрешает cleartext только для нужного домена.

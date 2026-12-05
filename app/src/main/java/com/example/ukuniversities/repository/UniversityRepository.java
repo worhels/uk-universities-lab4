@@ -3,6 +3,8 @@ package com.example.ukuniversities.repository;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import android.util.Log;
+
 import com.example.ukuniversities.mapper.UniversityMapper;
 import com.example.ukuniversities.model.local.UniversityDao;
 import com.example.ukuniversities.model.local.UniversityEntity;
@@ -21,6 +23,8 @@ import retrofit2.Response;
 public final class UniversityRepository {
     public static final String SOURCE_CACHE = "CACHE";
     public static final String SOURCE_REMOTE = "REMOTE";
+    private static final String NETWORK_TAG = "UniversityNetwork";
+    private static final String DATABASE_TAG = "UniversityDatabase";
 
     private final UniversityDao dao;
     private final UniversityApi api;
@@ -50,6 +54,7 @@ public final class UniversityRepository {
         syncState.postValue(SyncState.loading());
         io.execute(() -> {
             try {
+                Log.i(NETWORK_TAG, "GET /search?country=United%20Kingdom");
                 Response<List<UniversityDto>> response = api.getUniversities("United Kingdom").execute();
                 if (!response.isSuccessful() || response.body() == null) {
                     throw new IOException("Server returned HTTP " + response.code());
@@ -61,9 +66,15 @@ public final class UniversityRepository {
                     }
                 }
                 dao.replaceAll(items);
+                Log.i(NETWORK_TAG, "HTTP " + response.code() + "; parsed " + items.size() + " universities");
+                Log.i(DATABASE_TAG, "Room cache replaced atomically with " + items.size() + " universities");
                 syncState.postValue(SyncState.success(items.size()));
             } catch (Exception error) {
                 int cached = dao.count();
+                Log.w(NETWORK_TAG, "Refresh failed: " + error.getClass().getSimpleName());
+                Log.i(DATABASE_TAG, cached > 0
+                        ? "Using Room cache with " + cached + " universities"
+                        : "Room cache is empty; no offline records are available");
                 syncState.postValue(cached > 0
                         ? SyncState.cached(error.getMessage(), cached)
                         : SyncState.error(error.getMessage()));

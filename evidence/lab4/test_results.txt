@@ -1,4 +1,5 @@
-Unit test XML: tests=2, failures=0, errors=0, skipped=0
-Instrumentation: connectedDebugAndroidTest compiled APK, runtime failed before test launch with DeviceException: No connected devices.
-Manual checks: Android network, cache, offline, search, details navigation and rotation were not run because adb had no connected device.
-Host API probe: passed separately; HTTP 200 and 193 returned UK records; this does not verify Android networking.
+testDebugUnitTest: tests=2, failures=0, errors=0, skipped=0
+connectedDebugAndroidTest: tests=, failures=, errors=, skipped=; device=Medium_Phone_API_37.0 API 37
+Manual: remote GET 200/193 rows, Room cached 193, search Oxford=2 results, details navigation, rotation and offline fallback verified on AVD.
+Offline Logcat: UnknownHostException; Room cache remained visible with 193 records.
+Screenshots: list_screen.png, list_screen_loaded.png, list_screen_cache.png, list_screen_search.png, details_screen.png, details_screen_landscape.png, error_state.png are actual AVD captures.

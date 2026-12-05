@@ -1,3 +1,6 @@
-Android Logcat database evidence was not captured.
-
-The AVD did not register with adb, and the app was not installed or run. No genuine Room/database log lines are available. See test_results.txt and implementation_summary.md.
+--------- beginning of main
+12-05 04:41:44.151  4902  4922 I UniversityDatabase: Room cache replaced atomically with 193 universities
+12-05 04:42:19.285  5166  5189 I UniversityDatabase: Room cache replaced atomically with 193 universities
+12-05 04:43:55.804  5166  5189 I UniversityDatabase: Using Room cache with 193 universities
+12-05 04:44:37.489  5794  5819 I UniversityDatabase: Using Room cache with 193 universities
+12-05 04:45:24.505  6537  6561 I UniversityDatabase: Room cache replaced atomically with 193 universities

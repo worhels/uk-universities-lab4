@@ -1,8 +1,8 @@
 Android Gradle Plugin 9.1.1 / Gradle 9.3.1 / JDK 17
-Build tools pinned to installed 36.0.0; compileSdk 37
-Final assembleDebug exit: 0 (started 2026-12-05T06:26:23)
-Final testDebugUnitTest --rerun-tasks exit: 0 (started 2026-12-05T06:26:26)
-APK: app/build/outputs/apk/debug/app-debug.apk
-API request: http://universities.hipolabs.com/search?country=United%20Kingdom
-Host API preflight: HTTP 200, 193 JSON records; all 193 report United Kingdom
-API preflight used host PowerShell, not Android emulator
+compileSdk 37; installed SDK Build Tools 36.0.0
+assembleDebug exit: 0 (started 2026-12-05T06:45:59)
+testDebugUnitTest --rerun-tasks exit: 0 (started 2026-12-05T06:46:01)
+connectedDebugAndroidTest: BUILD SUCCESSFUL on Medium_Phone_API_37.0 (one instrumentation test)
+Host API preflight: HTTP 200, 193 UK records; Android logcat also records HTTP 200 and Room transaction
+Manual: remote loading, search to 2 Oxford results, details navigation, offline Room fallback (193 records), and landscape rotation observed on API 37 AVD
+APK: outputs/UKUniversitiesLab4.apk
